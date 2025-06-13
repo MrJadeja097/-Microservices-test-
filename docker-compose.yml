@@ -1,0 +1,32 @@
+services:
+  users:
+    build:
+      context: .
+      dockerfile: ./apps/users/Dockerfile
+      target: development
+    command: yarn start:dev 
+    env_file:
+      - ./apps/users/.env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - '3000:3000'
+
+  posts:
+    build:
+      context: .
+      dockerfile: ./apps/posts/Dockerfile
+      target: development
+    command: yarn start:dev posts
+    env_file:
+      - ./apps/posts/.env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    
+  rabbitmq:
+    image: rabbitmq
+    ports:
+      - "5672:5672"    # RabbitMQ port
+      - "15672:15672"  # Management plugin port
